@@ -94,7 +94,14 @@ class MoEModel(MLPModel):
         gate_hidden_dims: list[int] | None = None,
     ) -> None:
         super().__init__(
-            obs, obs_groups, obs_set, output_dim, hidden_dims, activation, obs_normalization, distribution_cfg
+            obs,
+            obs_groups,
+            obs_set,
+            output_dim,
+            hidden_dims=hidden_dims,
+            activation=activation,
+            obs_normalization=obs_normalization,
+            distribution_cfg=distribution_cfg,
         )
         mlp_output_dim = self.distribution.input_dim if self.distribution is not None else output_dim
         self.mlp = ActorMoE(
