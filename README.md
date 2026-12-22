@@ -38,7 +38,7 @@ pip install .[examples]
 ```
 
 For development, a [pixi](https://pixi.sh) workspace is provided (CPU-only PyTorch). Run the tests
-against the latest supported rsl-rl, or against the oldest one (5.5.1) with:
+against the latest supported integration, or against the oldest one (6.0.0.2) with:
 
 ```bash
 pixi run test
@@ -50,11 +50,13 @@ The required dependencies include:
 - `numpy`
 - `scipy`
 - `torch`
-- `rsl-rl-lib` (>= 5.5.1, the version used by Isaac Lab 3)
+- `rsl-rl-lib-extras` (>= 6.0.0.2, < 6.1, the integration used by Isaac Lab 3.1)
 
 These will be automatically installed via pip. Python >= 3.12 is required.
 
-The runner follows the rsl-rl 5 configuration layout: separate `actor` and `critic` model
+Do not co-install `rsl-rl-lib`: both distributions provide the `rsl_rl` module.
+
+The runner follows the rsl-rl 6 configuration layout: separate `actor` and `critic` model
 configs (`class_name` can be any `rsl_rl.models` model, e.g. `MLPModel`, or
 `amp_rsl_rl.networks:MoEModel` for a Mixture-of-Experts actor), observation groups
 `actor`/`critic`/`amp`, and quaternions in `xyzw` order (Isaac Lab 3 convention).
