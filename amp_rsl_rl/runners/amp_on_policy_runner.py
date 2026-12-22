@@ -22,7 +22,7 @@ from torch.utils.tensorboard import SummaryWriter as TensorboardSummaryWriter
 import rsl_rl
 from rsl_rl.env import VecEnv
 from rsl_rl.models import CNNModel, MLPModel, RNNModel
-from rsl_rl.utils import check_nan, resolve_obs_groups
+from rsl_rl.utils import find_nonfinite, raise_if_nonfinite, resolve_obs_groups
 
 import amp_rsl_rl
 from amp_rsl_rl.utils import AMPLoader, VelocityRepresentation, store_code_state
@@ -425,7 +425,7 @@ class AMPOnPolicyRunner:
                         actions.to(self.env.device)
                     )
                     if self.cfg.get("check_for_nan", True):
-                        check_nan(obs, rewards, dones)
+                        raise_if_nonfinite(find_nonfinite(obs, rewards, dones))
                     obs = obs.to(self.device)
                     rewards = rewards.to(self.device)
                     dones = dones.to(self.device)
